@@ -1,0 +1,33 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+CREATE OR REPLACE VIEW v_current_loans AS SELECT l.loan_id, r.first_name || ' ' || r.last_name AS reader_name, b.title, l.loan_date, l.due_date FROM loans l JOIN readers r ON r.reader_id=l.reader_id JOIN books b ON b.book_id=l.book_id WHERE l.return_date IS NULL;
+SELECT * FROM v_current_loans ORDER BY loan_id;
+loan_id | reader_name    | title                    | loan_date  | due_date  
+--------+----------------+--------------------------+------------+-----------
+3       | Иван Соколов   | 1984                     | 2026-03-03 | 2026-03-17
+5       | Мария Иванова  | Война и мир              | 2026-02-10 | 2026-02-24
+6       | Мария Иванова  | Гордость и предубеждение | 2026-04-01 | 2026-04-15
+8       | Алия Нурланова | Идиот                    | 2026-03-11 | 2026-03-25
+9       | Алия Нурланова | Скотный двор             | 2026-05-01 | 2026-05-15
+11      | Данияр Ким     | Анна Каренина            | 2026-04-12 | 2026-04-26
+13      | Елена Петрова  | 1984                     | 2026-05-08 | 2026-05-22
+15      | Тимур Алиев    | Война и мир              | 2026-06-01 | 2026-06-15
+17      | Ольга Смирнова | Преступление и наказание | 2026-06-03 | 2026-06-17
+19      | Никита Волков  | Идиот                    | 2026-07-01 | 2026-07-15
+20      | Иван Соколов   | Анна Каренина            | 2026-08-02 | 2026-08-16
+(11 rows)
+
+CREATE OR REPLACE FUNCTION get_reader_loan_count(p_reader_id INTEGER) RETURNS INTEGER LANGUAGE SQL STABLE AS $$ SELECT COUNT(*)::INTEGER FROM loans WHERE reader_id=p_reader_id; $$;
+SELECT reader_id, first_name, last_name, get_reader_loan_count(reader_id) AS loans_count FROM readers ORDER BY reader_id;
+reader_id | first_name | last_name | loans_count
+----------+------------+-----------+------------
+1         | Иван       | Соколов   | 4          
+2         | Мария      | Иванова   | 3          
+3         | Алия       | Нурланова | 3          
+4         | Данияр     | Ким       | 2          
+5         | Елена      | Петрова   | 2          
+6         | Тимур      | Алиев     | 2          
+7         | Ольга      | Смирнова  | 2          
+8         | Никита     | Волков    | 2          
+9         | София      | Морозова  | 0          
+(9 rows)

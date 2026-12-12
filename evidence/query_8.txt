@@ -1,0 +1,16 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+SELECT title, total_copies
+FROM books
+WHERE total_copies > (SELECT AVG(total_copies) FROM books)
+ORDER BY total_copies DESC;
+
+title                    | total_copies
+-------------------------+-------------
+Рассказы                 | 6           
+Преступление и наказание | 5           
+1984                     | 5           
+Евгений Онегин           | 4           
+Война и мир              | 4           
+Скотный двор             | 4           
+(6 rows)

@@ -1,0 +1,11 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+SELECT r.reader_id, r.first_name, r.last_name, r.email
+FROM readers r
+LEFT JOIN loans l ON l.reader_id = r.reader_id
+WHERE l.loan_id IS NULL;
+
+reader_id | first_name | last_name | email                      
+----------+------------+-----------+----------------------------
+9         | София      | Морозова  | sofia.morozova@example.test
+(1 rows)

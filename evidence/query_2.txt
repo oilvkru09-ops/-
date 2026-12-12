@@ -1,0 +1,12 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+SELECT DISTINCT title, genre
+FROM books
+WHERE (title ILIKE '%анна%' OR title ILIKE '%война%')
+  AND genre IN ('Роман', 'Исторический роман');
+
+title         | genre             
+--------------+-------------------
+Война и мир   | Исторический роман
+Анна Каренина | Роман             
+(2 rows)

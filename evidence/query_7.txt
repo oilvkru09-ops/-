@@ -1,0 +1,20 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+SELECT r.reader_id, r.first_name, r.last_name, COUNT(l.loan_id) AS loans_count
+FROM readers r
+JOIN loans l ON l.reader_id = r.reader_id
+GROUP BY r.reader_id, r.first_name, r.last_name
+HAVING COUNT(l.loan_id) >= 2
+ORDER BY loans_count DESC;
+
+reader_id | first_name | last_name | loans_count
+----------+------------+-----------+------------
+1         | Иван       | Соколов   | 4          
+2         | Мария      | Иванова   | 3          
+3         | Алия       | Нурланова | 3          
+4         | Данияр     | Ким       | 2          
+5         | Елена      | Петрова   | 2          
+6         | Тимур      | Алиев     | 2          
+7         | Ольга      | Смирнова  | 2          
+8         | Никита     | Волков    | 2          
+(8 rows)

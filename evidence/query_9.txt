@@ -1,0 +1,23 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+WITH genre_loans AS (
+    SELECT b.genre, COUNT(l.loan_id) AS loans_count
+    FROM books b
+    LEFT JOIN loans l ON l.book_id = b.book_id
+    GROUP BY b.genre
+)
+SELECT genre, loans_count
+FROM genre_loans
+WHERE loans_count = (SELECT MAX(loans_count) FROM genre_loans)
+   OR loans_count > 0
+ORDER BY loans_count DESC, genre;
+
+genre              | loans_count
+-------------------+------------
+Роман              | 9          
+Исторический роман | 4          
+Антиутопия         | 2          
+Роман в стихах     | 2          
+Сатира             | 2          
+Рассказы           | 1          
+(6 rows)

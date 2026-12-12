@@ -1,0 +1,1 @@
+query_1–10 и 06_extras_results: расчётные результаты SQLite, не PostgreSQL. Дата запроса 6: 2026-12-12. Для настоящих журналов создайте пустые library_db и library_index_test, установите psql в PATH и запустите run_evidence.ps1. Ошибки CHECK/FK проверяются отдельно по 04_checks.sql.

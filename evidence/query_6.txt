@@ -1,0 +1,23 @@
+Расчётный вывод: выполнено в SQLite с адаптацией SQL, не в PostgreSQL. Порядок равных строк может отличаться.
+
+SELECT r.reader_id,
+       r.first_name || ' ' || r.last_name AS reader_name,
+       COUNT(l.loan_id) AS loans_count,
+       COALESCE(ROUND(AVG(COALESCE(l.return_date, CURRENT_DATE) - l.loan_date), 1), 0) AS avg_loan_days
+FROM readers r
+LEFT JOIN loans l ON l.reader_id = r.reader_id
+GROUP BY r.reader_id, r.first_name, r.last_name
+ORDER BY loans_count DESC, reader_name;
+
+reader_id | reader_name    | loans_count | avg_loan_days
+----------+----------------+-------------+--------------
+1         | Иван Соколов   | 4           | 111.8        
+3         | Алия Нурланова | 3           | 171.3        
+2         | Мария Иванова  | 3           | 191.0        
+4         | Данияр Ким     | 2           | 128.0        
+5         | Елена Петрова  | 2           | 115.5        
+8         | Никита Волков  | 2           | 88.5         
+7         | Ольга Смирнова | 2           | 102.5        
+6         | Тимур Алиев    | 2           | 107.0        
+9         | София Морозова | 0           | 0            
+(9 rows)
